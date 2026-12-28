@@ -20,18 +20,23 @@ build:
 requirements:
   host:
     - python ${{ python_min }}.*
-    - setuptools >=64
+    - setuptools >=77
     - setuptools-scm >=7
+    # compiles the translations; without it they are silently left out
+    - babel >=2.18.0
     - wheel
     - pip
   run:
     - python >=${{ python_min }}
-    - astropy-base >=7.2.0
-    - jplephem >=2.21
+    - numpy >=2.0
+    - astropy-base >=7.2.1
+    - jplephem >=2.24
     - skyfield >=1.53
     - python-dateutil >=2.8.2
     - matplotlib >=3.8  # Don't use matplotlib-base.  QT is required.
-    - ginga >=7.1.0
+    - ginga >=7.9.1
+    - pyyaml
+    - pillow
 
 tests:
   - python:
@@ -41,6 +46,11 @@ tests:
       python_version:
         - ${{ python_min }}.*
         - "*"
+  - package_contents:
+      site_packages:
+        - spot/locale/de/LC_MESSAGES/spot.mo
+  - script:
+      - spot --version
 
 about:
   summary: Site Planning and Observation Tool
